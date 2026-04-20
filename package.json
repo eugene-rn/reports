@@ -1,0 +1,36 @@
+{
+  "name": "reports",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "check-types": "turbo check-types",
+    "dev:web": "turbo -F web dev",
+    "dev:server": "turbo -F server dev",
+    "db:push": "turbo -F @reports/db db:push",
+    "db:studio": "turbo -F @reports/db db:studio",
+    "db:generate": "turbo -F @reports/db db:generate",
+    "db:migrate": "turbo -F @reports/db db:migrate",
+    "db:start": "turbo -F @reports/db db:start",
+    "db:watch": "turbo -F @reports/db db:watch",
+    "db:stop": "turbo -F @reports/db db:stop",
+    "db:down": "turbo -F @reports/db db:down"
+  },
+  "dependencies": {
+    "@reports/env": "workspace:*",
+    "dotenv": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@reports/config": "workspace:*",
+    "@types/node": "catalog:",
+    "turbo": "^2.8.12",
+    "typescript": "catalog:"
+  },
+  "packageManager": "pnpm@10.33.0"
+}

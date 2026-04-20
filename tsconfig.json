@@ -1,0 +1,3 @@
+{
+  "extends": "@reports/config/tsconfig.base.json"
+}
