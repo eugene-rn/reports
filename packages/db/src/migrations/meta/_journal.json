@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1776778638787,
+      "tag": "0000_nappy_bushwacker",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1776778700000,
+      "tag": "0001_multiformat_schema",
+      "breakpoints": true
+    }
+  ]
+}

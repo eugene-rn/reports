@@ -1,0 +1,19 @@
+FROM node:22-alpine AS pruner
+RUN npm install -g turbo@latest
+WORKDIR /app
+COPY . .
+RUN turbo prune @reports/db --docker
+
+FROM node:22-alpine
+RUN npm install -g pnpm
+WORKDIR /app
+
+COPY --from=pruner /app/out/json/ .
+COPY --from=pruner /app/out/pnpm-lock.yaml ./pnpm-lock.yaml
+COPY .npmrc .
+
+RUN pnpm install --frozen-lockfile
+
+COPY --from=pruner /app/out/full/ .
+
+CMD ["pnpm", "--filter", "@reports/db", "db:migrate"]
